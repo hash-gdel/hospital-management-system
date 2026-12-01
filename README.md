@@ -1,4 +1,4 @@
-# DBMS-Project-
+# Hospital Management System
 Databases Management System Project 
 
 This is a hospital management web application for MNHS. It allows managing patients, appointments, medications, and staff workload. The app is built with Python (Flask) for the backend and HTML/CSS/JS for the frontend.
@@ -6,8 +6,8 @@ This is a hospital management web application for MNHS. It allows managing patie
 
 Setup and Installation
 1.	Clone the repository:
-git clone https://github.com/hash-gdel/DBMS-Project.git                                                                                                                                   
-cd MNHS-APP
+git clone https://github.com/hash-gdel/hospital-management-system.git                                                                                                                                   
+cd hospital-management-system/MNHS_APP
 2.	Create a virtual environment:                                                                                                                                                          
 python -m venv venv                                                                                                                                                                        
 source venv/bin/activate (Linux / macOS)                                                                                                                                                            
@@ -17,7 +17,7 @@ venv\Scripts\activate (Windows)
    
 pip install flask mysql-connector-python python-dotenv
 
-6.	Set up environment variables by creating a .env file in the root with:
+6.	Set up environment variables by creating a local `.env` file in the `MNHS_APP` directory (do not commit it) with:
    
       MYSQL_HOST=localhost
       
@@ -27,20 +27,22 @@ pip install flask mysql-connector-python python-dotenv
       
       MYSQL_USER=mnhs_user
       
-      MYSQL_PASSWORD=MNHS123
+      MYSQL_PASSWORD=YOUR_DATABASE_PASSWORD
 
-8.	Prepare the database. Make sure MySQL is running, then run:
+8.	Prepare the database. Make sure MySQL is running, then run the following SQL, replacing `YOUR_DATABASE_PASSWORD` with your chosen password (use the same value in `.env`):
 
       CREATE DATABASE IF NOT EXISTS lab3;
       
-      CREATE USER 'mnhs_user'@'localhost' IDENTIFIED BY 'MNHS123’';
+      CREATE USER 'mnhs_user'@'localhost' IDENTIFIED BY 'YOUR_DATABASE_PASSWORD';
       
       GRANT ALL PRIVILEGES ON lab3.* TO 'mnhs_user'@'localhost';
       
       FLUSH PRIVILEGES;
 
 
-Running the App:
+Import the schema from `../Project.sql` into the `lab3` database before running the app.
+
+Running the App (from `MNHS_APP`):
 
       python3  app.py
 
